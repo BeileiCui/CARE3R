@@ -6,7 +6,7 @@
   <a href="https://beileicui.github.io/CARE3R/"><img src="https://img.shields.io/badge/Project%20Page-CARE3R-0f766e?style=for-the-badge" alt="Project page"></a>
   <a href="https://github.com/BeileiCui/CARE3R"><img src="https://img.shields.io/badge/Code-GitHub-181717?style=for-the-badge&logo=github" alt="Code"></a>
   <a href="#esd-contact-benchmark"><img src="https://img.shields.io/badge/Benchmark-ESD--Contact-2563eb?style=for-the-badge" alt="ESD-Contact benchmark"></a>
-  <a href="#checkpoints"><img src="https://img.shields.io/badge/Weights-pending-f59e0b?style=for-the-badge" alt="Weights pending"></a>
+  <a href="https://huggingface.co/BeileiCui/CARE3R"><img src="https://img.shields.io/badge/Weights-Hugging%20Face-ff9d00?style=for-the-badge&logo=huggingface" alt="Weights on Hugging Face"></a>
 </p>
 
 <p>
@@ -90,9 +90,9 @@ Conventional geometry and segmentation evaluation commands are documented in [do
 
 | Checkpoint | Description | Download |
 | --- | --- | --- |
-| CARE3R | Final contact-aware reconstruction model | Pending |
+| CARE3R | Final contact-aware reconstruction model | [Hugging Face](https://huggingface.co/BeileiCui/CARE3R) |
 
-The checkpoint will be distributed with a SHA-256 checksum and model card. See [third-party notices](NOTICE.md) for upstream terms. CARE3R source and checkpoint licensing details are still being finalized.
+The checkpoint is available from [Hugging Face](https://huggingface.co/BeileiCui/CARE3R). The SHA-256 checksum is 2a8b0efa6f1c8ef87c598b31b5843a26af2fd36b7d5794e2f95fba89881c7be5. See [third-party notices](NOTICE.md) for upstream terms. CARE3R source and checkpoint licensing details are still being finalized.
 
 ## 📊 ESD-Contact benchmark
 
