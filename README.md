@@ -3,46 +3,42 @@
 <h1>CARE3R: Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy</h1>
 
 <p>
-  <a href="https://beileicui.github.io/CARE3R/"><img src="https://img.shields.io/badge/Project%20Page-CARE3R-0f766e?style=for-the-badge" alt="Project page"></a>
-  <a href="https://github.com/BeileiCui/CARE3R"><img src="https://img.shields.io/badge/Code-GitHub-181717?style=for-the-badge&logo=github" alt="Code"></a>
-  <a href="#esd-contact-benchmark"><img src="https://img.shields.io/badge/Benchmark-ESD--Contact-2563eb?style=for-the-badge" alt="ESD-Contact benchmark"></a>
-  <a href="https://huggingface.co/BeileiCui/CARE3R"><img src="https://img.shields.io/badge/Weights-Hugging%20Face-ff9d00?style=for-the-badge&logo=huggingface" alt="Weights on Hugging Face"></a>
+  Beilei Cui<sup>1</sup>, Yiming Huang<sup>1</sup>, Zhiwei Fang<sup>1</sup>, Zhiqing Tang<sup>1</sup>, Mingwu Su<sup>1</sup>, Huxin Gao<sup>1</sup><br>
+  Guankun Wang<sup>1</sup>, Changjing Liu<sup>1</sup>, Liangjing Shao<sup>1</sup>, Long Bai<sup>1</sup>, Hongliang Ren<sup>1,2,*</sup>
 </p>
 
 <p>
-  <a href="https://beileicui.github.io/CARE3R/">Project page</a>
-  &nbsp;&bull;&nbsp;
-  <a href="https://github.com/BeileiCui/CARE3R">Code</a>
-  &nbsp;&bull;&nbsp;
-  <a href="#citation">Citation</a>
+  <sup>1</sup> The Chinese University of Hong Kong, Hong Kong SAR<br>
+  <sup>2</sup> Shenzhen Loop Area Institute, China<br>
+  <sup>*</sup> Corresponding author
 </p>
 
-<p><strong>Beilei Cui</strong><sup>1</sup>, Yiming Huang<sup>1</sup>, Zhiwei Fang<sup>1</sup>, Zhiqing Tang<sup>1</sup>, Mingwu Su<sup>1</sup>, Huxin Gao<sup>1</sup>, Guankun Wang<sup>1</sup>, Changjing Liu<sup>1</sup>, Liangjing Shao<sup>1</sup>, Long Bai<sup>1</sup>, Hongliang Ren<sup>1,2</sup></p>
+<p><strong>ICLR 2027</strong></p>
 
-<p><sup>1</sup> The Chinese University of Hong Kong, Hong Kong SAR<br>
-<sup>2</sup> Shenzhen Loop Area Institute, China</p>
+<p>
+  <img src="https://img.shields.io/badge/arXiv-Pending-6b7280?style=for-the-badge&amp;logo=arxiv" alt="arXiv pending">
+  <a href="https://beileicui.github.io/CARE3R/"><img src="https://img.shields.io/badge/Project%20Page-CARE3R-0f766e?style=for-the-badge" alt="Project page"></a>
+  <a href="https://huggingface.co/BeileiCui/CARE3R"><img src="https://img.shields.io/badge/Weights-Hugging%20Face-ff9d00?style=for-the-badge&amp;logo=huggingface" alt="CARE3R weights on Hugging Face"></a>
+  <a href="https://beileicui.github.io/CARE3R/#benchmark-results"><img src="https://img.shields.io/badge/Benchmark-ESD--Contact-2563eb?style=for-the-badge" alt="ESD-Contact benchmark"></a>
+</p>
 
-<p><em>International Conference on Learning Representations (ICLR) 2027</em></p>
-
-<img src="assets/radar.png" alt="CARE3R performance overview" width="760">
+<p><img src="assets/care3r-overview.png" alt="CARE3R architecture, contact-aware supervision, and ESD-Contact benchmark" width="900"></p>
 
 </div>
 
 ## 📰 News
 
-- **2026-12-23** CARE3R training, inference, and conventional evaluation code is publicly available.
-- **2026-12-23** The CARE3R project page is online with an interactive monocular reconstruction demo.
-- **2026-12-23** ESD-Contact dataset release and standalone benchmark scorer are being prepared.
+- **2026-12-23** Released the [CARE3R checkpoint](https://huggingface.co/BeileiCui/CARE3R) alongside the training and inference code. Explore the live demo on the [project page](https://beileicui.github.io/CARE3R/).
 
 ## 🔍 Overview
 
-CARE3R reconstructs metric depth, point maps, camera poses, and instrument masks from monocular endoscopic RGB. Contact-aware supervision preserves the local geometry between the instrument and tissue during contact and hover.
+CARE3R reconstructs metric depth, point maps, camera poses, and instrument masks from monocular endoscopic RGB. Contact-aware supervision helps preserve the local geometry between the instrument and tissue during contact and hover.
 
 ## 🛠️ Installation
 
 Use Python 3.10 or newer. Install a PyTorch and torchvision build that matches your CUDA setup, then install CARE3R and the pinned VGGT-Omega dependency.
 
-~~~bash
+```bash
 git clone https://github.com/BeileiCui/CARE3R.git
 cd CARE3R
 pip install -e ".[model]"
@@ -50,7 +46,7 @@ pip install -e ".[model]"
 git clone https://github.com/facebookresearch/vggt-omega.git /path/to/vggt-omega
 git -C /path/to/vggt-omega checkout 39a0cb8af88554f15ddcb5354cd52bde588fa014
 export VGGT_OMEGA_ROOT=/path/to/vggt-omega
-~~~
+```
 
 The reference environment uses Python 3.11, PyTorch 2.5.1 with CUDA 12.4, and torchvision 0.20.1. See [training](docs/training.md) for the full training environment and recipes.
 
@@ -58,59 +54,49 @@ The reference environment uses Python 3.11, PyTorch 2.5.1 with CUDA 12.4, and to
 
 ### Inference on an image sequence
 
-Prepare a directory of monocular endoscopic RGB frames. Frames must share one image size and have unique filename stems.
+Download the [CARE3R checkpoint](https://huggingface.co/BeileiCui/CARE3R/resolve/main/care3r.safetensors?download=true) and prepare a folder of numbered monocular RGB frames. Use a common image size and unique filename stems. The output directory should be new.
 
-~~~bash
-care3r-infer   --checkpoint /path/to/care3r.safetensors   --images /path/to/monocular-frames   --output outputs/example   --save-geometry
-~~~
+```bash
+care3r-infer --checkpoint care3r.safetensors --images /path/to/frames --output outputs/example --save-geometry
+```
 
-The command writes one depth map in millimetres and one instrument mask for each frame. With --save-geometry, it also writes camera-to-world poses, intrinsics, and point maps for each non-overlapping inference window. Each window has its own coordinate frame.
+The command saves camera-axis depth in millimetres to `depth/*.npy` and instrument masks to `masks/*.png`. With `--save-geometry`, it also writes camera-to-world poses, intrinsics, and point maps to `geometry/*.npz`. Each window has its own coordinate frame.
 
-### Training
+### Training and evaluation
 
-Prepare the external datasets and set their roots as described in [training data](docs/training-data.md). Then launch one of the documented stages.
-
-~~~bash
-export CARE3R_DATA_ROOT=/path/to/training-datasets
-export ESD_CONTACT_ROOT=/path/to/ESD-Contact
-export CARE3R_OUTPUT_ROOT=/path/to/training-outputs
-
-CARE3R_HARDWARE=h20 bash scripts/train.sh geometry
-CARE3R_HARDWARE=h20 bash scripts/train.sh adaptation
-CARE3R_HARDWARE=h20 bash scripts/train.sh contact
-~~~
-
-Use DRY_RUN=1 to print the resolved launch command. The training entry point never overwrites an existing checkpoint directory unless resume is explicitly enabled.
-
-### Evaluation
-
-Conventional geometry and segmentation evaluation commands are documented in [docs/evaluation.md](docs/evaluation.md). The ESD-Contact scorer is designed as a separate CPU-only tool so external models can keep their own inference environments. See the [benchmark interface](docs/benchmark-plan.md).
+See the [training recipe](docs/training.md) for data preparation, checkpoint initialization, and training stages. The [evaluation guide](docs/evaluation.md) covers depth, pose, reconstruction, and instrument segmentation.
 
 ## 💾 Checkpoints
 
 | Checkpoint | Description | Download |
 | --- | --- | --- |
-| CARE3R | Final contact-aware reconstruction model | [Hugging Face](https://huggingface.co/BeileiCui/CARE3R) |
+| CARE3R | Final contact-aware reconstruction model | [Download safetensors](https://huggingface.co/BeileiCui/CARE3R/resolve/main/care3r.safetensors?download=true) · [Model card](https://huggingface.co/BeileiCui/CARE3R) |
 
-The checkpoint is available from [Hugging Face](https://huggingface.co/BeileiCui/CARE3R). The SHA-256 checksum is 2a8b0efa6f1c8ef87c598b31b5843a26af2fd36b7d5794e2f95fba89881c7be5. See [third-party notices](NOTICE.md) for upstream terms. CARE3R source and checkpoint licensing details are still being finalized.
+The checkpoint is 4.91 GB. Its SHA-256 is `2a8b0efa6f1c8ef87c598b31b5843a26af2fd36b7d5794e2f95fba89881c7be5`. See [third-party notices](NOTICE.md) for upstream terms.
 
 ## 📊 ESD-Contact benchmark
 
 ESD-Contact contains 8,241 synchronized frames across 14 ex vivo ESD clips. Four validation clips measure how well geometry distinguishes contact from hover. Models take only the primary RGB stream. Annotations and stereo reference depth are used for scoring.
 
-The benchmark computes the signed gap between the annotated instrument tip and a tissue annulus around it. The table reports macro-averaged metrics over the four validation clips. In-domain clips use per-frame tissue-depth alignment, while the out-of-domain clip is evaluated in the model's native scale. Higher is better for every metric.
+The contact score is the negative of the signed gap, computed as median tissue depth in a tip-centered annulus minus median depth at the instrument tip. The three in-domain clips use per-frame tissue depth alignment to FoundationStereo. The out-of-domain clip keeps the model’s native scale. ROC AUC and AP are averaged across clips, balanced accuracy (bAcc) pools frames within each group, and Spearman ρ measures gap agreement with FoundationStereo in-domain. Higher is better for all reported metrics. See the [project page](https://beileicui.github.io/CARE3R/#benchmark-results) for the full results and CSV.
 
-| Method | All AUC | All AP | All bAcc | In-domain AUC | In-domain AP | In-domain bAcc | Out-of-domain AUC | Out-of-domain AP | Out-of-domain bAcc |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Endo3R | 0.5499 | 0.337 | 0.532 | 0.5455 | 0.243 | 0.500 | 0.5632 | 0.620 | 0.542 |
-| DUSt3R+GA | 0.5784 | 0.385 | 0.567 | 0.5235 | 0.258 | 0.534 | 0.7430 | 0.765 | 0.694 |
-| Fast3R | 0.6993 | 0.398 | 0.536 | 0.6754 | 0.282 | 0.609 | 0.7709 | 0.746 | 0.543 |
-| VGGT | 0.7712 | 0.494 | 0.572 | 0.7830 | 0.415 | 0.717 | 0.7357 | 0.732 | 0.498 |
-| DAv3 | 0.7974 | 0.547 | 0.674 | 0.7766 | 0.445 | 0.704 | 0.8599 | 0.854 | 0.722 |
-| DAv3 (FT) | 0.8231 | 0.565 | 0.649 | 0.8214 | 0.465 | 0.717 | 0.8282 | 0.868 | 0.652 |
-| VGGT-Ω | 0.8306 | 0.590 | 0.698 | 0.8302 | 0.511 | 0.746 | 0.8316 | 0.826 | 0.709 |
-| Pi3 | 0.8746 | 0.665 | 0.674 | 0.8919 | 0.624 | 0.782 | 0.8226 | 0.788 | 0.613 |
-| **CARE3R (Ours)** | **0.9489** | **0.881** | **0.777** | **0.9639** | **0.875** | **0.763** | **0.9041** | **0.902** | **0.791** |
+<table>
+<thead>
+<tr><th rowspan="2">Method</th><th colspan="3">All clips</th><th colspan="4">In-domain</th><th colspan="3">Out-of-domain</th></tr>
+<tr><th>AUC</th><th>AP</th><th>bAcc</th><th>AUC</th><th>AP</th><th>bAcc</th><th>Spearman ρ</th><th>AUC</th><th>AP</th><th>bAcc</th></tr>
+</thead>
+<tbody>
+<tr><td>Endo3R</td><td align="right">0.5499</td><td align="right">0.337</td><td align="right">0.532</td><td align="right">0.5455</td><td align="right">0.243</td><td align="right">0.500</td><td align="right">0.113</td><td align="right">0.5632</td><td align="right">0.620</td><td align="right">0.542</td></tr>
+<tr><td>DUSt3R+GA</td><td align="right">0.5784</td><td align="right">0.385</td><td align="right">0.567</td><td align="right">0.5235</td><td align="right">0.258</td><td align="right">0.534</td><td align="right">0.118</td><td align="right">0.7430</td><td align="right">0.765</td><td align="right">0.694</td></tr>
+<tr><td>Fast3R</td><td align="right">0.6993</td><td align="right">0.398</td><td align="right">0.536</td><td align="right">0.6754</td><td align="right">0.282</td><td align="right">0.609</td><td align="right">0.468</td><td align="right">0.7709</td><td align="right">0.746</td><td align="right">0.543</td></tr>
+<tr><td>VGGT</td><td align="right">0.7712</td><td align="right">0.494</td><td align="right">0.572</td><td align="right">0.7830</td><td align="right">0.415</td><td align="right">0.717</td><td align="right">0.586</td><td align="right">0.7357</td><td align="right">0.732</td><td align="right">0.498</td></tr>
+<tr><td>DAv3</td><td align="right">0.7974</td><td align="right">0.547</td><td align="right">0.674</td><td align="right">0.7766</td><td align="right">0.445</td><td align="right">0.704</td><td align="right">0.466</td><td align="right">0.8599</td><td align="right">0.854</td><td align="right">0.722</td></tr>
+<tr><td>DAv3 (FT)</td><td align="right">0.8231</td><td align="right">0.565</td><td align="right">0.649</td><td align="right">0.8214</td><td align="right">0.465</td><td align="right">0.717</td><td align="right">0.631</td><td align="right">0.8282</td><td align="right">0.868</td><td align="right">0.652</td></tr>
+<tr><td>VGGT-Ω</td><td align="right">0.8306</td><td align="right">0.590</td><td align="right">0.698</td><td align="right">0.8302</td><td align="right">0.511</td><td align="right">0.746</td><td align="right">0.637</td><td align="right">0.8316</td><td align="right">0.826</td><td align="right">0.709</td></tr>
+<tr><td>Pi3</td><td align="right">0.8746</td><td align="right">0.665</td><td align="right">0.674</td><td align="right">0.8919</td><td align="right">0.624</td><td align="right"><strong>0.782</strong></td><td align="right">0.741</td><td align="right">0.8226</td><td align="right">0.788</td><td align="right">0.613</td></tr>
+<tr><td><strong>CARE3R (Ours)</strong></td><td align="right"><strong>0.9489</strong></td><td align="right"><strong>0.881</strong></td><td align="right"><strong>0.777</strong></td><td align="right"><strong>0.9639</strong></td><td align="right"><strong>0.875</strong></td><td align="right">0.763</td><td align="right"><strong>0.859</strong></td><td align="right"><strong>0.9041</strong></td><td align="right"><strong>0.902</strong></td><td align="right"><strong>0.791</strong></td></tr>
+</tbody>
+</table>
 
 The dataset archive and standalone scorer will be linked after their release is ready. See [dataset layout](docs/ESD-Contact.md) and the [scoring interface plan](docs/benchmark-plan.md).
 
@@ -126,14 +112,14 @@ The dataset archive and standalone scorer will be linked after their release is 
 
 ## 📜 Citation
 
-~~~bibtex
+```bibtex
 @inproceedings{cui2027care3r,
   title     = {CARE3R: Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy},
   author    = {Cui, Beilei and Huang, Yiming and Fang, Zhiwei and Tang, Zhiqing and Su, Mingwu and Gao, Huxin and Wang, Guankun and Liu, Changjing and Shao, Liangjing and Bai, Long and Ren, Hongliang},
   booktitle = {International Conference on Learning Representations},
   year      = {2027}
 }
-~~~
+```
 
 ## ⚖️ License
 
