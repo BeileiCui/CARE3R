@@ -1,30 +1,24 @@
 <div align="center">
+<h1 style="border-bottom: none; margin-bottom: 0px;">CARE3R: Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy</h1>
 
-<h1>CARE3R: Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy</h1>
+**Beilei Cui**<sup>1</sup> &middot; **Yiming Huang**<sup>1</sup> &middot; **Zhiwei Fang**<sup>1</sup> &middot; **Zhiqing Tang**<sup>1</sup> &middot; **Mingwu Su**<sup>1</sup> &middot; **Huxin Gao**<sup>1</sup>
+<br>
+**Guankun Wang**<sup>1</sup> &middot; **Changjing Liu**<sup>1</sup> &middot; **Liangjing Shao**<sup>1</sup> &middot; **Long Bai**<sup>1</sup> &middot; **Hongliang Ren**<sup>1,2,&ast;</sup>
 
-<p>
-  Beilei Cui<sup>1</sup>, Yiming Huang<sup>1</sup>, Zhiwei Fang<sup>1</sup>, Zhiqing Tang<sup>1</sup>, Mingwu Su<sup>1</sup>, Huxin Gao<sup>1</sup><br>
-  Guankun Wang<sup>1</sup>, Changjing Liu<sup>1</sup>, Liangjing Shao<sup>1</sup>, Long Bai<sup>1</sup>, Hongliang Ren<sup>1,2,*</sup>
-</p>
+<sup>1</sup> The Chinese University of Hong Kong, Hong Kong SAR &emsp; <sup>2</sup> Shenzhen Loop Area Institute, China
+<br>
+&ast;Corresponding author &emsp; **ICLR 2027**
 
-<p>
-  <sup>1</sup> The Chinese University of Hong Kong, Hong Kong SAR<br>
-  <sup>2</sup> Shenzhen Loop Area Institute, China<br>
-  <sup>*</sup> Corresponding author
-</p>
-
-<p><strong>ICLR 2027</strong></p>
-
-<p>
-  <img src="https://img.shields.io/badge/arXiv-Pending-6b7280?style=for-the-badge&amp;logo=arxiv" alt="arXiv pending">
-  <a href="https://beileicui.github.io/CARE3R/"><img src="https://img.shields.io/badge/Project%20Page-CARE3R-0f766e?style=for-the-badge" alt="Project page"></a>
-  <a href="https://huggingface.co/BeileiCui/CARE3R"><img src="https://img.shields.io/badge/Weights-Hugging%20Face-ff9d00?style=for-the-badge&amp;logo=huggingface" alt="CARE3R weights on Hugging Face"></a>
-  <a href="https://beileicui.github.io/CARE3R/#benchmark-results"><img src="https://img.shields.io/badge/Benchmark-ESD--Contact-2563eb?style=for-the-badge" alt="ESD-Contact benchmark"></a>
-</p>
-
-<p><img src="assets/care3r-overview.png" alt="CARE3R architecture, contact-aware supervision, and ESD-Contact benchmark" width="900"></p>
+<a href="https://arxiv.org/abs/2612.37408"><img src="https://img.shields.io/badge/arXiv-CARE3R-red" alt="arXiv"></a>
+<a href="https://beileicui.github.io/CARE3R/"><img src="https://img.shields.io/badge/Project_Page-CARE3R-green" alt="Project Page"></a>
+<a href="https://huggingface.co/BeileiCui/CARE3R"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Weights-blue" alt="Hugging Face Weights"></a>
+<a href="https://beileicui.github.io/CARE3R/#benchmark-results"><img src="https://img.shields.io/badge/Benchmark-ESD--Contact-yellow" alt="ESD-Contact Benchmark"></a>
 
 </div>
+
+<p align="center">
+  <img src="assets/care3r-overview.png" alt="Figure 1 from the CARE3R paper, showing instrument and tissue reconstructions, contact discrimination, and conventional geometry results" width="100%">
+</p>
 
 ## 📰 News
 
@@ -72,7 +66,7 @@ See the [training recipe](docs/training.md) for data preparation, checkpoint ini
 | --- | --- | --- |
 | CARE3R | Final contact-aware reconstruction model | [Download safetensors](https://huggingface.co/BeileiCui/CARE3R/resolve/main/care3r.safetensors?download=true) · [Model card](https://huggingface.co/BeileiCui/CARE3R) |
 
-The checkpoint is 4.91 GB. Its SHA-256 is `2a8b0efa6f1c8ef87c598b31b5843a26af2fd36b7d5794e2f95fba89881c7be5`. See [third-party notices](NOTICE.md) for upstream terms.
+See [third-party notices](NOTICE.md) for upstream terms.
 
 ## 📊 ESD-Contact benchmark
 
@@ -117,7 +111,8 @@ The dataset archive and standalone scorer will be linked after their release is 
   title     = {CARE3R: Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy},
   author    = {Cui, Beilei and Huang, Yiming and Fang, Zhiwei and Tang, Zhiqing and Su, Mingwu and Gao, Huxin and Wang, Guankun and Liu, Changjing and Shao, Liangjing and Bai, Long and Ren, Hongliang},
   booktitle = {International Conference on Learning Representations},
-  year      = {2027}
+  year      = {2027},
+  url       = {https://arxiv.org/abs/2612.37408}
 }
 ```
 
