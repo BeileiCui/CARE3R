@@ -17,7 +17,7 @@ care3r-prepare-esd --dataset "$ESD_CONTACT_ROOT"
 
 `care3r-prepare-esd` writes perpendicular-distance targets under `training_targets/`. It reads the published layout and only prepares clips flagged for contact-aware training. The training loader uses the supplied archive's clip split and checks the presence of its required targets.
 
-The base mixture uses C3VD, C3VDv2, SimCol, SCARED, StereoMIS, Hamlyn, PolypSense3D's virtual subset, EndoSynth, EndoVis18, KidneyDepth, and a separate in-house ESDSEG segmentation set. The adaptation and contact stages also use ESD-Contact. Obtain each public set from its provider and follow its access terms. ESDSEG is a separate input from ESD-Contact and has no public download link in this draft. See [data layout](training-data.md) for the expected prepared formats.
+The base mixture uses C3VD, C3VDv2, SimCol, SCARED, StereoMIS, Hamlyn, PolypSense3D's virtual subset, EndoSynth, EndoVis18, KidneyDepth, and a separate in-house ESDSEG segmentation set. The adaptation and contact stages also use [ESD-Contact](https://huggingface.co/datasets/BeileiCui/ESD-Contact). See the [download instructions](ESD-Contact.md#download-and-layout). Obtain each public set from its provider and follow its access terms. ESDSEG is a separate input from ESD-Contact and has no public download link in this draft. See [data layout](training-data.md) for the expected prepared formats.
 
 ## Stages
 

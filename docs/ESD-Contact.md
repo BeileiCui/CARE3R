@@ -4,7 +4,15 @@ ESD-Contact contains 8,241 synchronized frames from 14 ex vivo endoscopic submuc
 
 ## Download and layout
 
-The download link for `ESD-Contact.zip` will be added when the dataset is released. After extraction, use the `ESD-Contact/` directory as the dataset root.
+[Browse the dataset on Hugging Face](https://huggingface.co/datasets/BeileiCui/ESD-Contact) or [download ESD-Contact.zip (36.7 GB)](https://huggingface.co/datasets/BeileiCui/ESD-Contact/resolve/main/ESD-Contact.zip?download=true). To download and extract it with the [Hugging Face CLI](https://huggingface.co/docs/huggingface_hub/en/guides/cli) and Python, run the following commands in your data directory.
+
+```bash
+hf download BeileiCui/ESD-Contact ESD-Contact.zip --repo-type dataset --local-dir .
+python -m zipfile -e ESD-Contact.zip .
+export ESD_CONTACT_ROOT="$PWD/ESD-Contact"
+```
+
+Allow about 74 GB for the ZIP and extracted files together. Use the extracted `ESD-Contact/` directory as the dataset root.
 
 | Path | Contents |
 | --- | --- |
@@ -12,6 +20,8 @@ The download link for `ESD-Contact.zip` will be added when the dataset is releas
 | `frames.csv` | Synchronized frame IDs, state, and annotation validity |
 | `splits/train.txt` and `splits/validation.txt` | Clip IDs used in the paper |
 | `clips/<clip_id>/left/` | Primary RGB for model inference |
+| `clips/<clip_id>/side/` | Synchronized side views for verifying interaction labels |
+| `clips/<clip_id>/right/` | Right RGB for the 13 stereo clips |
 | `clips/<clip_id>/annotations/contact_gt/` | Tip coordinates, state, and tissue landmarks |
 | `clips/<clip_id>/annotations/class_labels/` | Instrument and ignore regions |
 | `clips/<clip_id>/depth/` | FoundationStereo reference depth for the clips with paired endoscopic views |

@@ -16,6 +16,6 @@ The training configs expect the prepared directories below under `CARE3R_DATA_RO
 | `KidneyDepthSubset` | Metric depth subset and SLAM sequences, including trajectories where available |
 | `ESD_seg` | Separate in-house instrument segmentation set. Expected layout is `images/<sequence>/` and `class_labels/<sequence>/`. Override this root with `CARE3R_ESDSEG_ROOT`. |
 
-Set `ESD_CONTACT_ROOT` to the extracted ESD-Contact archive for the adaptation and contact-aware stages. The geometry stage does not use ESD-Contact. No dataset is installed with the code.
+Set `ESD_CONTACT_ROOT` to the extracted [ESD-Contact directory](ESD-Contact.md#download-and-layout) for the adaptation and contact-aware stages. The geometry stage does not use ESD-Contact. No dataset is installed with the code.
 
 The repository includes the training loaders and ESD-Contact target generation. It does not include a consolidated raw-data preparation pipeline for the external datasets. Dataset-specific loading, decoding, and split rules are in `care3r/data/`. For exact reproduction, use the paper's prepared dataset versions. Using a reduced mixture is possible through Hydra overrides and changes the training recipe.

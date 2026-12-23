@@ -14,7 +14,7 @@
 <a href="https://arxiv.org/abs/2612.37408"><img src="https://img.shields.io/badge/arXiv-CARE3R-red" alt="arXiv"></a>
 <a href="https://beileicui.github.io/CARE3R/"><img src="https://img.shields.io/badge/Project_Page-CARE3R-green" alt="Project Page"></a>
 <a href="https://huggingface.co/BeileiCui/CARE3R"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Weights-blue" alt="Hugging Face Weights"></a>
-<a href="https://beileicui.github.io/CARE3R/#benchmark-results"><img src="https://img.shields.io/badge/Benchmark-ESD--Contact-yellow" alt="ESD-Contact Benchmark"></a>
+<a href="https://huggingface.co/datasets/BeileiCui/ESD-Contact"><img src="https://img.shields.io/badge/Dataset-ESD--Contact-yellow" alt="ESD-Contact on Hugging Face"></a>
 
 </div>
 
@@ -24,6 +24,7 @@
 
 ## 📰 News
 
+- **2026-12-23** Released [ESD-Contact](https://huggingface.co/datasets/BeileiCui/ESD-Contact) with synchronized views, contact annotations and the training and validation splits used in the paper.
 - **2026-12-23** Released the [CARE3R checkpoint](https://huggingface.co/BeileiCui/CARE3R) alongside the training and inference code. Explore the live demo on the [project page](https://beileicui.github.io/CARE3R/).
 
 ## 🔍 Overview
@@ -72,6 +73,8 @@ See [third-party notices](NOTICE.md) for upstream terms.
 
 ## 📊 ESD-Contact benchmark
 
+**[Dataset on Hugging Face](https://huggingface.co/datasets/BeileiCui/ESD-Contact)** · [Download ZIP (36.7 GB)](https://huggingface.co/datasets/BeileiCui/ESD-Contact/resolve/main/ESD-Contact.zip?download=true) · [Data format and splits](docs/ESD-Contact.md)
+
 ESD-Contact contains 8,241 synchronized frames across 14 ex vivo ESD clips. Four validation clips measure how well geometry distinguishes contact from hover. Models take only the primary RGB stream. Annotations and stereo reference depth are used for scoring.
 
 The contact score is the negative of the signed gap, computed as median tissue depth in a tip-centered annulus minus median depth at the instrument tip. The three in-domain clips use per-frame tissue depth alignment to FoundationStereo. The out-of-domain clip keeps the model’s native scale. ROC AUC and AP are averaged across clips, balanced accuracy (bAcc) pools frames within each group, and Spearman ρ measures gap agreement with FoundationStereo in-domain. Higher is better for all reported metrics. See the [project page](https://beileicui.github.io/CARE3R/#benchmark-results) for the full results and CSV.
@@ -94,7 +97,7 @@ The contact score is the negative of the signed gap, computed as median tissue d
 </tbody>
 </table>
 
-The dataset archive and standalone scorer will be linked after their release is ready. See [dataset layout](docs/ESD-Contact.md) and the [scoring interface plan](docs/benchmark-plan.md).
+A standalone scorer is planned. See the [scoring interface plan](docs/benchmark-plan.md).
 
 ## 📚 Documentation
 
