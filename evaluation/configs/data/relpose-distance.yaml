@@ -1,0 +1,38 @@
+c3vd:
+  root_path: ${oc.env:CARE3R_DATA_ROOT,./data}/C3VD_eval
+  ls_all_seqs: ${data.c3vd.root_path}/image
+  img:
+    path: ${data.c3vd.root_path}/image/{seq}
+    ext: png
+  depth:
+    path: ${data.c3vd.root_path}/depth/{seq}
+    ext: tiff
+  anno:
+    path: ${data.c3vd.root_path}/pose/{seq}/pose.txt
+    format: c3vd
+    ext: txt
+
+scared:
+  # Reuses the SCARED training tree (no data copy). RGB = data/rgb_left_ds2/,
+  # GT pose = data/frame_data/*.json (per-frame camera-pose, w2c → inverted to
+  # c2w by the scared loader). Test split = test_file.txt (dataset_8/9).
+  root_path: ${oc.env:CARE3R_DATA_ROOT,./data}/SCARED
+  ls_all_seqs:
+    - dataset_8/keyframe_1
+    - dataset_8/keyframe_2
+    - dataset_8/keyframe_3
+    - dataset_8/keyframe_4
+    - dataset_9/keyframe_1
+    - dataset_9/keyframe_2
+    - dataset_9/keyframe_3
+    - dataset_9/keyframe_4
+  img:
+    path: ${data.scared.root_path}/{seq}/data/rgb_left_ds2
+    ext: png
+  depth:
+    path: ${data.scared.root_path}/{seq}/data/depth_left_ds2
+    ext: tiff
+  anno:
+    path: ${data.scared.root_path}/{seq}/data/frame_data
+    format: scared
+    ext: json

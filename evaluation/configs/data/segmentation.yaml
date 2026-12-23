@@ -1,0 +1,83 @@
+esdseg:
+  type: video           # sequences of video frames
+  gt_type: single_label # each frame has a single class-label PNG (raw labels 0-9)
+  root_path: ${oc.env:CARE3R_ESDSEG_ROOT,${oc.env:CARE3R_DATA_ROOT,./data}/ESD_seg}
+  ls_all_seqs:
+    - '000032'
+    - '030204'
+    - '050744'
+    - '103115'
+  img:
+    path: ${data.esdseg.root_path}/images/{seq}
+    ext: png
+  label:
+    path: ${data.esdseg.root_path}/class_labels/{seq}
+    ext: png
+  num_classes: 2
+  eval_classes: [0, 1]
+  # Raw ESD label → Pi3 class (matches training esdseg_dataset.py, 2-class):
+  #   0→0 (bg), 1-6→1 (instrument), 7 (Musculus) / 8-9 (Submucosa/Mucosa)→0 (bg)
+  #   All tissue layers fold into background; only instruments are foreground.
+  label_remap: [[0,0],[1,1],[2,1],[3,1],[4,1],[5,1],[6,1],[7,0],[8,0],[9,0]]
+  label_info:
+  - name: background
+    color: [0, 0, 0]
+    classid: 0
+  - name: instrument
+    color: [255, 255, 0]
+    classid: 1
+
+endovis18:
+  type: video           # sequences of video frames
+  gt_type: single_label # each frame has a single class-label PNG (raw labels 0-11)
+  root_path: ${oc.env:CARE3R_DATA_ROOT,./data}/EndoVis18
+  ls_all_seqs:
+    - 'seq_1'
+    - 'seq_2'
+    - 'seq_3'
+    - 'seq_4'
+  img:
+    path: ${data.endovis18.root_path}/test/{seq}/left_frames
+    ext: png
+  label:
+    path: ${data.endovis18.root_path}/test/{seq}/class_labels
+    ext: png
+  num_classes: 2
+  eval_classes: [0, 1]
+  # Raw EndoVis18 label → Pi3 class:
+  #   0 → 0 (background)
+  #   1,2,3,6,7,8,9,11 → 1 (instrument)
+  #   4,5,10 → 255 (tissue, ignored in eval)
+  label_remap: [[0,0],[1,1],[2,1],[3,1],[4,255],[5,255],[6,1],[7,1],[8,1],[9,1],[10,255],[11,1]]
+  label_info:
+  - name: background
+    color: [0, 0, 0]
+    classid: 0
+  - name: instrument
+    color: [255, 255, 0]
+    classid: 1
+
+kvasir_instrument:
+  # ZERO-SHOT: Kvasir-Instrument (Jha et al., MMM 2021). 590 GI-endoscopy frames with
+  # binary instrument masks (biopsy forceps, snares, balloons, ...), sizes 623x530 to
+  # 1920x1072. Never in any training mixture, so all 590 are scored; the official
+  # 118-frame test split is test.txt. Masks are exactly {0, 255} (checked 2026-09-24).
+  type: mono
+  gt_type: single_label
+  root_path: ${oc.env:CARE3R_DATA_ROOT,./data}/kvasir-instrument
+  img:
+    path: ${data.kvasir_instrument.root_path}/images
+    ext: jpg
+  label:
+    path: ${data.kvasir_instrument.root_path}/masks
+    ext: png
+  num_classes: 2
+  eval_classes: [0, 1]
+  label_remap: [[0,0],[255,1]]
+  label_info:
+  - name: background
+    color: [0, 0, 0]
+    classid: 0
+  - name: instrument
+    color: [255, 255, 0]
+    classid: 1

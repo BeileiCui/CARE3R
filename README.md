@@ -1,37 +1,55 @@
 # CARE3R
 
-Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy.
+**Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy** | ICLR 2027
 
-Project page: https://beileicui.github.io/CARE3R/
+[Project page](https://beileicui.github.io/CARE3R/) | [Code repository](https://github.com/BeileiCui/CARE3R) | [ESD-Contact](docs/ESD-Contact.md) | [Training](docs/training.md) | [Evaluation](docs/evaluation.md) | [Website source](docs/website-source.md)
 
-## Project page source
+CARE3R reconstructs metric depth, point maps, camera poses, and instrument masks from monocular endoscopic RGB. Contact-aware supervision helps preserve the local geometry between the instrument and tissue during contact and hover.
 
-The GitHub Pages source is the static site in this repository:
+## Quick start
 
-- index.html is the page structure and scientific narrative.
-- styles.css contains the responsive visual system.
-- app.js provides the Gap Explorer, canvas pointmap preview, chart interaction, navigation, and citation copy button.
-- demo-data.js contains downsampled signed-gap traces used by the first web preview.
-- assets/ contains compressed web images and demo resources.
+Use Python 3.10 or newer. Install a PyTorch and torchvision build that matches your CUDA setup. Then install CARE3R and the pinned VGGT-Omega dependency.
 
-The interactive demo is a browser-side preview built from precomputed paper gap traces. It does not run CARE3R inference or expose model weights in the browser.
+~~~bash
+git clone https://github.com/BeileiCui/CARE3R.git
+cd CARE3R
+pip install -e ".[model]"
 
-## Project status
+git clone https://github.com/facebookresearch/vggt-omega.git /path/to/vggt-omega
+git -C /path/to/vggt-omega checkout 39a0cb8af88554f15ddcb5354cd52bde588fa014
+export VGGT_OMEGA_ROOT=/path/to/vggt-omega
+~~~
 
-CARE3R is an accepted ICLR 2027 paper. The repository is currently private. The released paper evaluates monocular RGB reconstruction of instrument–tissue geometry on the ESD-Contact validation clips.
+The reference environment uses Python 3.11, PyTorch 2.5.1 with CUDA 12.4, and torchvision 0.20.1. See [training](docs/training.md) for environment setup, data, and training stages.
 
-## ESD-Contact dataset
+~~~bash
+care3r-infer --checkpoint /path/to/care3r.safetensors --images /path/to/monocular-frames --output outputs/example --save-geometry
+~~~
 
-ESD-Contact contains 8,241 synchronized frames from 14 ex vivo endoscopic submucosal dissection clips. It includes primary and side-view RGB, verified contact and hover labels, instrument masks, tip and tissue landmarks, and stereo reference depth where available. Three clips also include electrical resistance measurements.
+The command saves per-frame depth in millimetres and an instrument mask. With geometry export enabled, it also saves camera-to-world poses, intrinsics, and point maps per inference window. Each window has its own coordinate frame.
 
-The archive is named `ESD-Contact.zip`. The download link will be added here when the dataset release is ready. Until then, do not add an internal path or a private download URL.
+## Checkpoints
 
-After extraction, read `metadata.csv`, `frames.csv`, `splits/train.txt`, and `splits/validation.txt`. Public clip IDs use the normalized form `clip_001` through `clip_014`. The four validation clips are `clip_001`, `clip_005`, `clip_011`, and `clip_012`.
+| Checkpoint | Description | Download |
+| --- | --- | --- |
+| CARE3R | Final contact-aware reconstruction model | Pending |
+| CARE3R without contact supervision | Paired ablation from the paper | Pending |
 
-## Reproducing the paper
+Checkpoint links will be added after model distribution is ready. See [third-party notices](NOTICE.md) for terms applying to the source and upstream models.
 
-The released code and checkpoint instructions will be documented here after the public release is prepared. The paper's formal results currently remain in the private CARE3R work environment.
+## ESD-Contact benchmark
+
+ESD-Contact contains 8,241 synchronized frames across 14 ex vivo ESD clips. Four validation clips measure how well geometry distinguishes contact from hover. Models take only the primary RGB stream. Annotations and stereo reference depth are used for scoring.
+
+The dataset archive and standalone scorer will be linked after their release is ready. See [dataset layout and benchmark protocol](docs/ESD-Contact.md) and the [scoring interface plan](docs/benchmark-plan.md).
 
 ## Citation
 
-Citation information will be added with the public release.
+~~~bibtex
+@inproceedings{cui2027care3r,
+  title     = {CARE3R: Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy},
+  author    = {Cui, Beilei and Huang, Yiming and Fang, Zhiwei and Tang, Zhiqing and Su, Mingwu and Gao, Huxin and Wang, Guankun and Liu, Changjing and Shao, Liangjing and Bai, Long and Ren, Hongliang},
+  booktitle = {International Conference on Learning Representations},
+  year      = {2027}
+}
+~~~

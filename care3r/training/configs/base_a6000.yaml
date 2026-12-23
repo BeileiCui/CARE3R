@@ -1,0 +1,4 @@
+defaults:
+- geometry
+- _self_
+name: care3r_geometry_a6000

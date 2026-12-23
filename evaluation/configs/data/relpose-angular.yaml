@@ -1,0 +1,21 @@
+c3vd:
+  cfg:
+    _target_: datasets.c3vd.C3VDDataset
+    C3VD_DIR: ${oc.env:CARE3R_DATA_ROOT,./data}/C3VD
+    cache_file: data/dataset_cache/c3vd_relpose_cache.npy
+  sampling:
+    strategy: random_order
+    num_frames: 10
+  seq_id_map: datasets/seq-id-maps/C3VD_relpose_seq-id-map_seed${seed}.json
+  metric_thresholds: [5, 15, 30]
+
+scared:
+  cfg:
+    _target_: datasets.scared.SCAREDDataset
+    SCARED_DIR: ${oc.env:CARE3R_DATA_ROOT,./data}/SCARED
+    cache_file: data/dataset_cache/scared_relpose_cache.npy
+  sampling:
+    strategy: random_order
+    num_frames: 10
+  seq_id_map: datasets/seq-id-maps/SCARED_relpose_seq-id-map_seed${seed}.json
+  metric_thresholds: [5, 15, 30]

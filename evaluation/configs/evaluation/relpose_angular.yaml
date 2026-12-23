@@ -1,0 +1,26 @@
+# @package _global_
+
+defaults:
+  - override /data: relpose-angular
+
+name: care3r_relpose_angular
+
+ours:
+  pretrained_model_name_or_path: ${oc.env:CARE3R_CHECKPOINT}
+  scale_kv_dense: true
+
+eval_datasets:
+  - c3vd
+  - scared
+
+eval_type: angular
+
+overwrite: True
+no_crop: False
+load_img_size: 512
+
+device: cuda
+
+verbose: False
+save_suffix: null
+seed: 42

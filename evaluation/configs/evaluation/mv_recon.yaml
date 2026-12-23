@@ -1,0 +1,24 @@
+# @package _global_
+
+defaults:
+  - override /data: mv_recon
+
+name: care3r_mv_recon
+
+ours:
+  pretrained_model_name_or_path: ${oc.env:CARE3R_CHECKPOINT}
+  scale_kv_dense: true
+
+eval_datasets:
+  - C3VD
+
+no_crop: True
+load_img_size: 518
+
+device: cuda
+
+verbose: False
+
+seed: 42
+
+save_suffix: null

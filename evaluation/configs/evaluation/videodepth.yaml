@@ -1,0 +1,27 @@
+# @package _global_
+
+defaults:
+  - override /data: depth
+
+name: care3r_videodepth
+
+ours:
+  pretrained_model_name_or_path: ${oc.env:CARE3R_CHECKPOINT}
+  scale_kv_dense: true
+
+eval_datasets:
+  - c3vd
+
+align: metric  # no rescaling, use model's predicted metric scale directly
+# align: scale&shift
+
+clip_len: 20   # process video sequences in clips of this length to avoid OOM
+
+overwrite: True
+no_crop: True
+load_img_size: 512
+
+device: cuda
+
+verbose: False
+save_suffix: null

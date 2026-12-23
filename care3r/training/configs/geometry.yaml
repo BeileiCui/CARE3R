@@ -1,0 +1,431 @@
+
+defaults:
+  - override hydra/job_logging: custom_color
+  - _self_
+
+data_root: ${oc.env:CARE3R_DATA_ROOT,./data}
+
+hydra:
+  run:
+    dir: ${log.output_dir}
+
+name: care3r_geometry_h20
+random_seed: 1111
+work_dir: ${hydra:runtime.cwd}
+working_dir: ${hydra:runtime.cwd}
+
+log:
+  output_dir: ${oc.env:CARE3R_OUTPUT_ROOT,./outputs}/${name}
+  use_tensorboard: true
+  use_wandb: false
+  wandb_init_conf:
+    name: ${name}
+    project: CARE3R
+  summary_interval: 1
+  ckpt_interval: 10
+  max_checkpoints: 3
+  ckpt_dir: ${log.output_dir}/checkpoints
+
+extras:
+  ignore_warnings: false
+  print_config: true
+
+model:
+  _target_: care3r.models.care3r_model.Care3rModel
+  num_classes: 2
+  seg_num_q: 100
+  train_conf: true
+  vggt_omega_ckpt: ${oc.env:VGGT_OMEGA_CHECKPOINT}
+  patch_size: 16
+  embed_dim: 1024
+  ckpt: null
+
+loss:
+  train_loss:
+    _target_: care3r.models.loss.Care3rLoss
+    num_classes: 2
+    train_conf: true
+    train_seg: true
+    seg_loss_weight: 1.0
+    metric_mode: true
+    aleatoric_conf: true
+    aleatoric_alpha: 0.02
+    no_object_coefficient: 0.05
+    trim_quantile: 0.8
+    trim_datasets: [Hamlyn, StereoMIS, ESDContact]
+train:
+  num_workers: 8
+  batch_size: 1
+  num_epoch: 63              # ~50K steps (63 x 800), from scratch
+  iters_per_epoch: 800
+  print_freq: 100
+  base_seed: 666
+  model_dtype: bf16
+  dynamo_backend: false
+  dynamic_compile: false
+  gradient_accumulation_steps: 1
+  clip_grad: 1.0
+  clip_loss: 100
+  seg_select_weight: 1.0
+  seed: 42
+  resume: null
+  auto_resume: false
+  start_epoch: 0
+  global_step: 0
+  world_size: 1
+  rank: -1
+  gpu: -1
+  dist_on_itp: false
+  find_unused_parameters: true
+  distributed: false
+  dist_url: env://
+  dist_backend: nccl
+
+  image_num_range: [1, 24]
+  max_img_per_gpu: 2
+  random_resolution: true
+  aspect_ratio_range: [0.5, 2.0]
+  pixel_count_range: [50176, 65536]
+  patch_size: 16
+  num_resolution: -1
+
+  optimizer:
+    type: AdamW
+    lr: 5.0e-05
+    weight_decay: 0.05
+    betas: [0.9, 0.95]
+    verbose: true
+    filter_bias_and_bn: true
+    encoder_lr: 5.0e-06
+
+  lr_scheduler:
+    type: OneCycleLR
+    max_lr: 5.0e-05            # Hardcoded instead of ${train.optimizer.lr}
+    pct_start: 0.05
+    anneal_strategy: cos
+    div_factor: 1000.0
+    final_div_factor: 100.0
+    total_steps: -1
+
+test:
+  num_workers: 8
+  batch_size: 1
+  print_freq: 10
+  iters_per_test: 100
+
+trainer: Care3rTrainer
+
+train_dataloader:
+  drop_last: true
+  shuffle: true
+
+
+train_dataset:
+  length: 10000000
+  weights:
+    C3VD: 10000
+    C3VDv2: 10000
+    SimCol: 8000
+    SCARED: 8000
+    StereoMIS: 8000
+    Hamlyn: 10000
+    PolypVirtual: 6000
+    EndoSynth: 5000
+    Endovis18: 5000
+    ESDSEG: 10000
+    KidneyDepth: 5000
+
+  C3VD:
+    _target_: care3r.data.c3vd_dataset.C3VDDataset
+    z_far: 100
+    frame_num: 8
+    aug_crop: 16
+    transform:
+      _partial_: true
+      _target_: care3r.data.base.transforms.JitterJpegLossBlurring
+    aug_focal: 0.9
+    mode: train
+    data_root: ${data_root}/C3VD
+
+  C3VDv2:
+    _target_: care3r.data.c3vdv2_dataset.C3VDv2Dataset
+    z_far: 100
+    frame_num: 8
+    aug_crop: 16
+    transform:
+      _partial_: true
+      _target_: care3r.data.base.transforms.JitterJpegLossBlurring
+    aug_focal: 0.9
+    mode: train
+    data_root: ${data_root}/C3VDv2
+
+  SimCol:
+    _target_: care3r.data.simcol_dataset.SimColDataset
+    z_far: 150
+    frame_num: 8
+    aug_crop: 16
+    transform:
+      _partial_: true
+      _target_: care3r.data.base.transforms.JitterJpegLossBlurring
+    aug_focal: 0.9
+    mode: train
+    data_root: ${data_root}/SimCol
+
+  SCARED:
+    _target_: care3r.data.scared_dataset.SCAREDDataset
+    z_far: 150
+    frame_num: 8
+    aug_crop: 16
+    transform:
+      _partial_: true
+      _target_: care3r.data.base.transforms.JitterJpegLossBlurring
+    aug_focal: 0.9
+    mode: train
+    data_root: ${data_root}/SCARED
+
+  StereoMIS:
+    _target_: care3r.data.stereomis_dataset.StereoMISDataset
+    z_far: 200
+    frame_num: 8
+    aug_crop: 16
+    transform:
+      _partial_: true
+      _target_: care3r.data.base.transforms.JitterJpegLossBlurring
+    aug_focal: 0.9
+    mode: train
+    data_root: ${data_root}/StereoMIS_processed
+
+  Hamlyn:
+    _target_: care3r.data.hamlyn_dataset.HamlynDataset
+    z_far: 250
+    frame_num: 8
+    aug_crop: 16
+    transform:
+      _partial_: true
+      _target_: care3r.data.base.transforms.JitterJpegLossBlurring
+    aug_focal: 0.9
+    mode: train
+    data_root: ${data_root}/hamlyn
+
+  PolypVirtual:
+    _target_: care3r.data.polypvirtual_dataset.PolypVirtualDataset
+    z_far: 200
+    frame_num: 8
+    clip_len: 200
+    aug_crop: 16
+    transform:
+      _partial_: true
+      _target_: care3r.data.base.transforms.JitterJpegLossBlurring
+    aug_focal: 0.9
+    mode: train
+    data_root: ${data_root}/PolypSense3D/Virtual-Dataset-For-PolypSense3D/Virtual Dataset For PolypSense3D/depth_estimation
+
+  EndoSynth:
+    _target_: care3r.data.endosynth_dataset.EndoSynthDataset
+    z_far: 300
+    frame_num: 8
+    aug_crop: 16
+    transform:
+      _partial_: true
+      _target_: care3r.data.base.transforms.JitterJpegLossBlurring
+    aug_focal: 0.9
+    mode: train
+    data_root: ${data_root}/EndoSynth
+
+  Endovis18:
+    _target_: care3r.data.endovis18_dataset.Endovis18Dataset
+    z_far: 100
+    frame_num: 8
+    aug_crop: 16
+    transform:
+      _partial_: true
+      _target_: care3r.data.base.transforms.JitterJpegLossBlurring
+    aug_focal: 0.9
+    mode: train
+    data_root: ${data_root}/EndoVis18
+
+  ESDSEG:
+    _target_: care3r.data.esdseg_dataset.ESDSEGDataset
+    z_far: 100
+    frame_num: 8
+    aug_crop: 16
+    transform:
+      _partial_: true
+      _target_: care3r.data.base.transforms.JitterJpegLossBlurring
+    aug_focal: 0.9
+    mode: train
+    data_root: ${oc.env:CARE3R_ESDSEG_ROOT,${data_root}/ESD_seg}
+
+  KidneyDepth:
+    _target_: care3r.data.kidneydepth_dataset.KidneyDepthDataset
+    z_far: 60
+    frame_num: 8
+    aug_crop: 16
+    transform:
+      _partial_: true
+      _target_: care3r.data.base.transforms.JitterJpegLossBlurring
+    aug_focal: 0.9
+    mode: train
+    data_root: ${data_root}/KidneyDepthSubset
+
+test_dataset:
+  weights:
+    C3VD: 200
+    C3VDv2: 200
+    SimCol: 200
+    SCARED: 200
+    StereoMIS: 200
+    Hamlyn: 200
+    PolypVirtual: 200
+    EndoSynth: 200
+    Endovis18: 200
+    ESDSEG: 200
+    KidneyDepth: 200
+
+  C3VD:
+    _target_: care3r.data.c3vd_dataset.C3VDDataset
+    resolution: [[448, 560]]  # Fixed test resolution
+    z_far: 100
+    frame_num: 8
+    aug_crop: 0
+    transform:
+      _partial_: true
+      _target_: care3r.data.base.transforms.ImgToTensor
+    aug_focal: 1.0
+    mode: test
+    data_root: ${data_root}/C3VD
+
+  C3VDv2:
+    _target_: care3r.data.c3vdv2_dataset.C3VDv2Dataset
+    resolution: [[448, 560]]  # Fixed test resolution
+    z_far: 100
+    frame_num: 8
+    aug_crop: 0
+    transform:
+      _partial_: true
+      _target_: care3r.data.base.transforms.ImgToTensor
+    aug_focal: 1.0
+    mode: test
+    data_root: ${data_root}/C3VDv2
+
+  SimCol:
+    _target_: care3r.data.simcol_dataset.SimColDataset
+    resolution: [[448, 560]]  # Fixed test resolution
+    z_far: 150
+    frame_num: 8
+    aug_crop: 0
+    transform:
+      _partial_: true
+      _target_: care3r.data.base.transforms.ImgToTensor
+    aug_focal: 1.0
+    mode: test
+    data_root: ${data_root}/SimCol
+
+  SCARED:
+    _target_: care3r.data.scared_dataset.SCAREDDataset
+    resolution: [[448, 560]]  # Fixed test resolution
+    z_far: 150
+    frame_num: 8
+    aug_crop: 0
+    transform:
+      _partial_: true
+      _target_: care3r.data.base.transforms.ImgToTensor
+    aug_focal: 1.0
+    mode: test
+    data_root: ${data_root}/SCARED
+
+  StereoMIS:
+    _target_: care3r.data.stereomis_dataset.StereoMISDataset
+    resolution: [[448, 560]]  # Fixed test resolution
+    z_far: 200
+    frame_num: 8
+    aug_crop: 0
+    transform:
+      _partial_: true
+      _target_: care3r.data.base.transforms.ImgToTensor
+    aug_focal: 1.0
+    mode: test
+    data_root: ${data_root}/StereoMIS_processed
+
+  Hamlyn:
+    _target_: care3r.data.hamlyn_dataset.HamlynDataset
+    resolution: [[448, 560]]  # Fixed test resolution
+    z_far: 250
+    frame_num: 8
+    aug_crop: 0
+    transform:
+      _partial_: true
+      _target_: care3r.data.base.transforms.ImgToTensor
+    aug_focal: 1.0
+    mode: test
+    data_root: ${data_root}/hamlyn
+
+  PolypVirtual:
+    _target_: care3r.data.polypvirtual_dataset.PolypVirtualDataset
+    resolution: [[448, 560]]  # Fixed test resolution
+    z_far: 200
+    frame_num: 8
+    clip_len: 200
+    aug_crop: 0
+    transform:
+      _partial_: true
+      _target_: care3r.data.base.transforms.ImgToTensor
+    aug_focal: 1.0
+    mode: test
+    data_root: ${data_root}/PolypSense3D/Virtual-Dataset-For-PolypSense3D/Virtual Dataset For PolypSense3D/depth_estimation
+
+  EndoSynth:
+    _target_: care3r.data.endosynth_dataset.EndoSynthDataset
+    resolution: [[448, 560]]  # Fixed test resolution
+    z_far: 300
+    frame_num: 8
+    aug_crop: 0
+    transform:
+      _partial_: true
+      _target_: care3r.data.base.transforms.ImgToTensor
+    aug_focal: 1.0
+    mode: test
+    data_root: ${data_root}/EndoSynth
+
+  Endovis18:
+    _target_: care3r.data.endovis18_dataset.Endovis18Dataset
+    resolution: [[448, 560]]  # Fixed test resolution
+    z_far: 100
+    frame_num: 8
+    aug_crop: 0
+    transform:
+      _partial_: true
+      _target_: care3r.data.base.transforms.ImgToTensor
+    aug_focal: 1.0
+    mode: test
+    data_root: ${data_root}/EndoVis18
+
+  ESDSEG:
+    _target_: care3r.data.esdseg_dataset.ESDSEGDataset
+    resolution: [[448, 560]]  # Fixed test resolution
+    z_far: 100
+    frame_num: 8
+    aug_crop: 0
+    transform:
+      _partial_: true
+      _target_: care3r.data.base.transforms.ImgToTensor
+    aug_focal: 1.0
+    mode: test
+    data_root: ${oc.env:CARE3R_ESDSEG_ROOT,${data_root}/ESD_seg}
+
+  KidneyDepth:
+    _target_: care3r.data.kidneydepth_dataset.KidneyDepthDataset
+    resolution: [[448, 560]]  # Fixed test resolution
+    z_far: 60
+    frame_num: 8
+    aug_crop: 0
+    transform:
+      _partial_: true
+      _target_: care3r.data.base.transforms.ImgToTensor
+    aug_focal: 1.0
+    mode: test
+    data_root: ${data_root}/KidneyDepthSubset
+
+test_dataloader:
+  drop_last: false
+  shuffle: false

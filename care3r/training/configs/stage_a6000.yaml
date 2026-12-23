@@ -1,0 +1,35 @@
+defaults:
+- adaptation
+- _self_
+name: care3r_adaptation_a6000
+random_seed: 42
+log:
+  wandb_init_conf:
+    project: CARE3R
+  max_checkpoints: 3
+loss:
+  train_loss:
+    contact_hover_stab_delta: 0.05
+train:
+  num_epoch: 20
+  print_freq: 100
+  max_img_per_gpu: 12
+  optimizer:
+    lr: 3.6e-05
+    encoder_lr: 3.6e-06
+  lr_scheduler:
+    max_lr: 3.6e-05
+test:
+  image_num_range:
+  - 1
+  - 12
+  max_img_per_gpu: 12
+  random_resolution: false
+  aspect_ratio_range:
+  - 1.0
+  - 1.0
+  pixel_count_range:
+  - 100000
+  - 255000
+  patch_size: 16
+  num_resolution: 1

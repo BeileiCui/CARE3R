@@ -1,0 +1,6 @@
+defaults:
+  - general: default
+  - data: depth
+  - evaluation: null
+  - override hydra/job_logging: custom
+  - _self_

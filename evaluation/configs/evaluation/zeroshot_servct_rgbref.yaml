@@ -1,0 +1,36 @@
+# @package _global_
+# ZERO-SHOT depth on SERV-CT — 绝对 mm（度量尺度，不做任何对齐）
+#
+# SERV-CT is NOT in any training mixture (all 10 training datasets, including the
+# four used for the in-distribution 7-task eval, are in `baseline.yaml`). This is
+# therefore the ONLY genuine zero-shot number the project has.
+#
+# Kept as a SEPARATE config rather than appended to `monodepth*.yaml` on
+# purpose: the in-distribution result must stay reproducible on its own, and the
+# zero-shot claim must never be averaged into it.
+#
+# Report BOTH variants side by side — they answer different questions:
+#   *_abs      absolute millimetres, the clinically relevant number
+#   *_medscale scale-invariant, comparable to the depth literature
+defaults:
+  - override /data: depth
+
+name: care3r_zeroshot_servct_rgbref
+
+ours:
+  pretrained_model_name_or_path: ${oc.env:CARE3R_CHECKPOINT}
+  scale_kv_dense: true
+
+eval_datasets:
+  - servct_rgbref
+
+invariant: none
+
+overwrite: True
+no_crop: True
+load_img_size: 512
+
+device: cuda
+
+verbose: False
+save_suffix: null

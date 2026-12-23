@@ -1,0 +1,25 @@
+# @package _global_
+# ZERO-SHOT instrument segmentation on Kvasir-Instrument (all 590 frames; never in any
+# training mixture). Kept separate from segmentation (in-distribution ESDSEG /
+# EndoVis18) so the zero-shot number is never averaged into those. Run: eval_zeroshot_kvasir.sh.
+
+defaults:
+  - override /data: segmentation
+
+name: zeroshot_kvasir_instrument
+
+ours:
+  pretrained_model_name_or_path: ${oc.env:CARE3R_CHECKPOINT}
+  scale_kv_dense: true   # baseline (scale_kv_dense default)
+
+eval_datasets:
+  - kvasir_instrument
+
+overwrite: True
+no_crop: True
+load_img_size: 512
+
+device: cuda
+
+verbose: False
+save_suffix: null

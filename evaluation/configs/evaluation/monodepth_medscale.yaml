@@ -1,0 +1,25 @@
+# @package _global_
+
+defaults:
+  - override /data: depth
+
+name: care3r_monodepth_medscale
+
+ours:
+  pretrained_model_name_or_path: ${oc.env:CARE3R_CHECKPOINT}
+  scale_kv_dense: true
+
+eval_datasets:
+  - c3vd
+  - scared
+
+invariant: median-scale  # scale-invariant depth
+
+overwrite: True
+no_crop: True
+load_img_size: 512
+
+device: cuda
+
+verbose: False
+save_suffix: null

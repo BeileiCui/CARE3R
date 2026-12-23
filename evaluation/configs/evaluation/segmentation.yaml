@@ -1,0 +1,23 @@
+# @package _global_
+
+defaults:
+  - override /data: segmentation
+
+name: care3r_segmentation
+
+ours:
+  pretrained_model_name_or_path: ${oc.env:CARE3R_CHECKPOINT}
+  scale_kv_dense: true
+
+eval_datasets:
+  - esdseg
+  - endovis18
+
+overwrite: True
+no_crop: True
+load_img_size: 512
+
+device: cuda
+
+verbose: False
+save_suffix: null

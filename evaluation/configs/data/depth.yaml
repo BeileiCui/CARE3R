@@ -1,0 +1,65 @@
+c3vd:
+  type: video  # with sequences of video
+  # root_path: data/kitti//depth_selection/val_selection_cropped
+  root_path: ${oc.env:CARE3R_DATA_ROOT,./data}/C3VD_eval
+  ls_all_seqs: ${data.c3vd.root_path}/image
+  img:
+    path: ${data.c3vd.root_path}/image/{seq}
+    ext: png
+  depth:
+    path: ${data.c3vd.root_path}/depth/{seq}
+    ext: tiff
+
+scared:
+  # Reuses the SCARED training tree (no data copy). Each test keyframe is one
+  # sequence. RGB = data/rgb_left_ds2/{:06d}.png, depth = data/depth_left_ds2/
+  # scene_points{:06d}.tiff (float32, already in mm). Test split = test_file.txt
+  # (dataset_8/9, 4 keyframes each).
+  type: video
+  root_path: ${oc.env:CARE3R_DATA_ROOT,./data}/SCARED
+  ls_all_seqs:
+    - dataset_8/keyframe_1
+    - dataset_8/keyframe_2
+    - dataset_8/keyframe_3
+    - dataset_8/keyframe_4
+    - dataset_9/keyframe_1
+    - dataset_9/keyframe_2
+    - dataset_9/keyframe_3
+    - dataset_9/keyframe_4
+  img:
+    path: ${data.scared.root_path}/{seq}/data/rgb_left_ds2
+    ext: png
+  depth:
+    path: ${data.scared.root_path}/{seq}/data/depth_left_ds2
+    ext: tiff
+
+
+
+
+servct:
+  type: video
+  root_path: ${oc.env:CARE3R_DATA_ROOT,./data}/SERV-CT-ALL
+  ls_all_seqs:
+    - Experiment_1
+    - Experiment_2
+  img:
+    path: ${data.servct.root_path}/{seq}/Left_rectified
+    ext: png
+  depth:
+    path: ${data.servct.root_path}/{seq}/Reference_CT/DepthL
+    ext: png
+
+# Same frames scored against the Creaform RGB-scan reference instead of CT.
+# Experiment_2 ONLY (Experiment_1 has no Reference_RGB). Use as a robustness
+# check on the reference itself, not as a second result.
+servct_rgbref:
+  type: video
+  root_path: ${oc.env:CARE3R_DATA_ROOT,./data}/SERV-CT-ALL
+  ls_all_seqs:
+    - Experiment_2
+  img:
+    path: ${data.servct_rgbref.root_path}/{seq}/Left_rectified
+    ext: png
+  depth:
+    path: ${data.servct_rgbref.root_path}/{seq}/Reference_RGB/DepthL
+    ext: png
