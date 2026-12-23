@@ -7,7 +7,9 @@
 
 <sup>1</sup> The Chinese University of Hong Kong, Hong Kong SAR &emsp; <sup>2</sup> Shenzhen Loop Area Institute, China
 <br>
-&ast;Corresponding author &emsp; **ICLR 2027**
+&ast;Corresponding author &emsp; 
+
+**ICLR 2027**
 
 <a href="https://arxiv.org/abs/2612.37408"><img src="https://img.shields.io/badge/arXiv-CARE3R-red" alt="arXiv"></a>
 <a href="https://beileicui.github.io/CARE3R/"><img src="https://img.shields.io/badge/Project_Page-CARE3R-green" alt="Project Page"></a>
