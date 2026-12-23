@@ -53,3 +53,6 @@ The dataset archive and standalone scorer will be linked after their release is 
   year      = {2027}
 }
 ~~~
+## License
+
+CARE3R-specific source and checkpoint licenses are pending. Third-party components remain subject to their own terms. Pi3 and VGGT-Omega include noncommercial research terms. See [NOTICE.md](NOTICE.md).
