@@ -75,9 +75,28 @@ See [third-party notices](NOTICE.md) for upstream terms.
 
 **[Dataset on Hugging Face](https://huggingface.co/datasets/BeileiCui/ESD-Contact)** · [Download ZIP (36.7 GB)](https://huggingface.co/datasets/BeileiCui/ESD-Contact/resolve/main/ESD-Contact.zip?download=true) · [Data format and splits](docs/ESD-Contact.md)
 
-ESD-Contact contains 8,241 synchronized frames across 14 ex vivo ESD clips. Four validation clips measure how well geometry distinguishes contact from hover. Models take only the primary RGB stream. Annotations and stereo reference depth are used for scoring.
+**ESD-Contact focuses on the relative geometry between the instrument tip and the surrounding tissue, a relationship that conventional dense reconstruction metrics can miss.**
 
-The contact score is the negative of the signed gap, computed as median tissue depth in a tip-centered annulus minus median depth at the instrument tip. The three in-domain clips use per-frame tissue depth alignment to FoundationStereo. The out-of-domain clip keeps the model’s native scale. ROC AUC and AP are averaged across clips, balanced accuracy (bAcc) pools frames within each group, and Spearman ρ measures gap agreement with FoundationStereo in-domain. Higher is better for all reported metrics. See the [project page](https://beileicui.github.io/CARE3R/#benchmark-results) for the full results and CSV.
+ESD-Contact contains 8,241 synchronized frames across 14 ex vivo ESD clips. On the four validation clips, models receive only monocular endoscopic RGB. Synchronized side views help verify the contact and hover labels.
+
+### How we measure contact
+
+We use the same annotated tip and instrument mask for every model and measure two median depths on each predicted depth map.
+
+- **Tip depth (orange)** comes from a 7 × 7 pixel window centered on the annotated tip.
+- **Tissue depth (teal)** comes from a ring centered on the tip. Its inner and outer radii are 3% and 5% of the shorter image dimension. We exclude instrument and ignored pixels from the ring.
+
+The **signed axial gap** is the median tissue depth minus the median tip depth. Smaller gaps suggest contact, so we rank frames by the negative gap for ROC AUC and AP.
+
+<p align="center">
+  <img src="assets/esd-contact-gap.png" width="900" alt="CARE3R predictions on two frames from Clip 001. The tip window and tissue ring give an axial gap of +11.51 mm during hover and +0.15 mm during contact. The synchronized side views show the annotated states.">
+</p>
+
+[Explore both examples and toggle the sampling regions](https://beileicui.github.io/CARE3R/#benchmark)
+
+### Benchmark results
+
+The three in-domain clips use per-frame tissue depth alignment to FoundationStereo. The out-of-domain clip keeps the model’s native scale. ROC AUC and AP are averaged across clips, balanced accuracy (bAcc) pools frames within each group, and Spearman ρ measures gap agreement with FoundationStereo in-domain. Higher is better for all reported metrics. See the [project page](https://beileicui.github.io/CARE3R/#benchmark-results) for the full results and CSV.
 
 <table>
 <thead>
