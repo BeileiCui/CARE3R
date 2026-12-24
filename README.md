@@ -23,7 +23,7 @@
 </p>
 
 ## 📰 News
-- **2026-12-24** [CARE3R arxiv](https://arxiv.org/abs/2612.37408) is online.
+- **2026-12-24** [arxiv](https://arxiv.org/abs/2612.37408) version is online.
 - **2026-12-23** Released [ESD-Contact](https://huggingface.co/datasets/BeileiCui/ESD-Contact) with synchronized views, contact annotations and the training and validation splits used in the paper.
 - **2026-12-23** Released the [CARE3R checkpoint](https://huggingface.co/BeileiCui/CARE3R) alongside the training and inference code. Explore the live demo on the [project page](https://beileicui.github.io/CARE3R/).
 
