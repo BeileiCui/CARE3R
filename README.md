@@ -1,13 +1,13 @@
 <div align="center">
 <h1 style="border-bottom: none; margin-bottom: 0px;">CARE3R: Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy</h1>
 
-**Beilei Cui**<sup>1</sup> &middot; **Yiming Huang**<sup>1</sup> &middot; **Zhiwei Fang**<sup>1</sup> &middot; **Zhiqing Tang**<sup>1</sup> &middot; **Mingwu Su**<sup>1</sup> &middot; **Huxin Gao**<sup>1</sup>
+**Beilei Cui**<sup>1</sup> &middot; **Yiming Huang**<sup>1</sup> &middot; **Zhiwei Fang**<sup>1</sup> &middot; **Zhiqing Tang**<sup>1</sup> &middot; **Mingwu Su**<sup>1</sup> &middot; **Guankun Wang**<sup>1</sup>
 <br>
-**Guankun Wang**<sup>1</sup> &middot; **Changjing Liu**<sup>1</sup> &middot; **Liangjing Shao**<sup>1</sup> &middot; **Long Bai**<sup>1</sup> &middot; **Hongliang Ren**<sup>1,2,&ast;</sup>
+**Changjing Liu**<sup>1</sup> &middot; **Liangjing Shao**<sup>1</sup> &middot; **Long Bai**<sup>1</sup> &middot; **Huxin Gao**<sup>1,&ast;</sup> &middot; **Hongliang Ren**<sup>1,2,&ast;</sup>
 
 <sup>1</sup> The Chinese University of Hong Kong, Hong Kong SAR &emsp; <sup>2</sup> Shenzhen Loop Area Institute, China
 <br>
-&ast;Corresponding author &emsp; 
+<sup>&ast;</sup> Corresponding authors
 
 **ICLR 2027**
 
@@ -133,7 +133,7 @@ A standalone scorer is planned. See the [scoring interface plan](docs/benchmark-
 ```bibtex
 @inproceedings{cui2027care3r,
   title     = {CARE3R: Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy},
-  author    = {Cui, Beilei and Huang, Yiming and Fang, Zhiwei and Tang, Zhiqing and Su, Mingwu and Gao, Huxin and Wang, Guankun and Liu, Changjing and Shao, Liangjing and Bai, Long and Ren, Hongliang},
+  author    = {Cui, Beilei and Huang, Yiming and Fang, Zhiwei and Tang, Zhiqing and Su, Mingwu and Wang, Guankun and Liu, Changjing and Shao, Liangjing and Bai, Long and Gao, Huxin and Ren, Hongliang},
   booktitle = {International Conference on Learning Representations},
   year      = {2027},
   url       = {https://arxiv.org/abs/2612.37408}
