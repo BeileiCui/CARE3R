@@ -1,9 +1,9 @@
 <div align="center">
 <h1 style="border-bottom: none; margin-bottom: 0px;">CARE3R: Contact-Aware Feed-Forward 3D Reconstruction for Surgical Endoscopy</h1>
 
-**Beilei Cui**<sup>1</sup> &middot; **Yiming Huang**<sup>1</sup> &middot; **Zhiwei Fang**<sup>1</sup> &middot; **Zhiqing Tang**<sup>1</sup> &middot; **Mingwu Su**<sup>1</sup> &middot; **Guankun Wang**<sup>1</sup>
+**[Beilei Cui](https://beileicui.github.io/)**<sup>1</sup> &middot; **[Yiming Huang](https://lastbasket.github.io/)**<sup>1</sup> &middot; **[Zhiwei Fang](https://zhiwei-fang-00.github.io/)**<sup>1</sup> &middot; **[Zhiqing Tang](https://orcid.org/0009-0007-0779-5837)**<sup>1</sup> &middot; **[Mingwu Su](https://orcid.org/0009-0003-8891-6493)**<sup>1</sup> &middot; **[Guankun Wang](https://gkwang-cuhk.github.io/)**<sup>1</sup>
 <br>
-**Changjing Liu**<sup>1</sup> &middot; **Liangjing Shao**<sup>1</sup> &middot; **Long Bai**<sup>1</sup> &middot; **Huxin Gao**<sup>1,&ast;</sup> &middot; **Hongliang Ren**<sup>1,2,&ast;</sup>
+**[Changjing Liu](https://changjingliu.github.io/)**<sup>1</sup> &middot; **[Liangjing Shao](https://baymax-shao.netlify.app/)**<sup>1</sup> &middot; **[Long Bai](https://longbai-cuhk.github.io/)**<sup>1</sup> &middot; **[Huxin Gao](https://ghx-0228.github.io/)**<sup>1,&ast;</sup> &middot; **[Hongliang Ren](https://www.ee.cuhk.edu.hk/en-gb/people/academic-staff/professors/prof-ren-hongliang.asp)**<sup>1,2,&ast;</sup>
 
 <sup>1</sup> The Chinese University of Hong Kong, Hong Kong SAR &emsp; <sup>2</sup> Shenzhen Loop Area Institute, China
 <br>
